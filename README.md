@@ -1,9 +1,15 @@
 # scotland-wild
 
-## Setup
+This is a Minecraft 26.X Fabric mod with the following aims:
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+1. Personal research + understanding of Scottish ecology
+2. Learning of contemporary conservation and sustainability efforts
+3. Incentivise Minecraft players to look after their environment with a mixture of sustainable / regenerative farming, stewardship of wildlife and real ecological feedback loops.
 
-## License
+## Contributing / Setup
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+For contributing / developer setup guide, see [CONTRIBUTING](./docs/CONTRIBUTING.md).
+
+## Licence
+
+This template is available under the CC0 licence. Feel free to learn from it and incorporate it in your own projects.
