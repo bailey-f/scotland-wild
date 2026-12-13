@@ -1,5 +1,8 @@
 // 26.3	-999999999-01-01T00:00:00	scotland-wild/Model Definitions
+429a8a9c4e069882e98c0a7d1fe8880040d907a1 assets/scotland-wild/blockstates/peatland.json
 6ceaac6c04986cb6fd8ff617fdb9487a5adc5e99 assets/scotland-wild/items/dried_peat.json
 2c60ee5bda9152e382c0882ff6828b83f6e7fc2a assets/scotland-wild/items/peat.json
+e8d6fad5ca4ba7c72a1f666ef490cc8f9ee21723 assets/scotland-wild/items/peatland.json
+32655e26b6d4312552a83b222a9a9980f184857f assets/scotland-wild/models/block/peatland.json
 0fc7f2e438f991ab925c924aaddddcc882dc7510 assets/scotland-wild/models/item/dried_peat.json
 45d39d66c429fad0f43ba624b68f5ba8c9151654 assets/scotland-wild/models/item/peat.json

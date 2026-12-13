@@ -1,5 +1,6 @@
 package net.baileywsf.scotlandwild.item;
 
+import net.baileywsf.scotlandwild.creativemodemenu.CreativeModeMenus;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -23,6 +24,12 @@ public class ModItems {
             new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_DRIED_KELP_BLOCK)
     );
 
+    public static void initialise() {
+        // Add items to respective creative mod menu tabs.
+        CreativeModeMenus.addItem(PEAT, CreativeModeTabs.INGREDIENTS);
+        CreativeModeMenus.addItem(DRIED_PEAT, CreativeModeTabs.INGREDIENTS);
+    }
+
     public static Item create(
             ResourceKey<Item> itemKey,
             Function<Item.Properties, Item> itemFactory,
@@ -37,9 +44,7 @@ public class ModItems {
         return item;
     };
 
-    public static void registerModItems() {
-        // Add items to respective creative mod menu tabs.
-        CreativeModeMenus.addItem(PEAT, CreativeModeTabs.INGREDIENTS);
-        CreativeModeMenus.addItem(DRIED_PEAT, CreativeModeTabs.INGREDIENTS);
+    public static ResourceKey<Item> getRK(Item item) {
+        return BuiltInRegistries.ITEM.getResourceKey(item).get();
     }
 }
