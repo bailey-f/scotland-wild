@@ -1,5 +1,6 @@
 package net.baileywsf.scotlandwild;
 
+import net.baileywsf.scotlandwild.block.ModBlocks;
 import net.baileywsf.scotlandwild.item.ModItems;
 import net.fabricmc.api.ModInitializer;
 
@@ -23,7 +24,8 @@ public class ScotlandWild implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Hello Fabric world!");
-		ModItems.registerModItems();
+		ModItems.initialise();
+		ModBlocks.initialise();
 	}
 
 	public static Identifier id(String path) {
