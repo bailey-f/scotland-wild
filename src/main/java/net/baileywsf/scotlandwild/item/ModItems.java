@@ -14,6 +14,8 @@ import java.util.function.Function;
 
 public class ModItems {
     public static final Item PEAT = registerItem("peat", Item::new);
+    public static final Item DRIED_PEAT = registerItem("dried_peat", properties ->
+            new Item(properties.stacksTo(16)));
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function) {
         return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(ScotlandWild.MOD_ID, name),
@@ -25,6 +27,9 @@ public class ModItems {
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
             output.accept(PEAT);
+        });
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
+            output.accept(DRIED_PEAT);
         });
     }
 }
