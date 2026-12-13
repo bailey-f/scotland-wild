@@ -1,7 +1,5 @@
 package net.baileywsf.scotlandwild.item;
 
-import net.baileywsf.scotlandwild.ScotlandWild;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -14,35 +12,34 @@ public class ModItems {
     // List of scotland-wild items.
     // These should correlate with ModItemIds
 
-    public static final Item PEAT = register(
+    public static final Item PEAT = create(
             ModItemIds.PEAT,
             Item::new,
             new Item.Properties()
     );
-    public static final Item DRIED_PEAT = register(
+    public static final Item DRIED_PEAT = create(
             ModItemIds.DRIED_PEAT,
             Item::new,
             new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_DRIED_KELP_BLOCK)
     );
 
-
-    public static Item register(ResourceKey<Item> itemKey, Function<Item.Properties, Item> itemFactory, Item.Properties settings){
+    public static Item create(
+            ResourceKey<Item> itemKey,
+            Function<Item.Properties, Item> itemFactory,
+            Item.Properties settings
+    ){
         // Create item instance.
         Item item = itemFactory.apply(settings.setId(itemKey));
 
         // Register item.
         Registry.register(BuiltInRegistries.ITEM, itemKey, item);
+
         return item;
     };
 
     public static void registerModItems() {
-        ScotlandWild.LOGGER.info("Registering mod items for " + ScotlandWild.MOD_ID);
-
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
-            output.accept(PEAT);
-        });
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
-            output.accept(DRIED_PEAT);
-        });
+        // Add items to respective creative mod menu tabs.
+        CreativeModeMenus.addItem(PEAT, CreativeModeTabs.INGREDIENTS);
+        CreativeModeMenus.addItem(DRIED_PEAT, CreativeModeTabs.INGREDIENTS);
     }
 }

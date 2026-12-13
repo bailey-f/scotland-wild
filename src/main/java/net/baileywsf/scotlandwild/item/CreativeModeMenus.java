@@ -1,0 +1,17 @@
+package net.baileywsf.scotlandwild.item;
+
+import net.baileywsf.scotlandwild.ScotlandWild;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+
+public class CreativeModeMenus {
+    public static void addItem(Item item, ResourceKey<CreativeModeTab> category) {
+        ScotlandWild.LOGGER.info("Registering mod item " + item.toString() + " to CreativeModeTab " + ScotlandWild.MOD_ID);
+
+        CreativeModeTabEvents.modifyOutputEvent(category).register(output -> {
+            output.accept(item);
+        });
+    }
+}
