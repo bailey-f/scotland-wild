@@ -12,6 +12,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
 
 import java.util.function.Function;
 
@@ -20,7 +22,7 @@ public class ModBlocks {
     public static final Block PEATLAND = register(
             ModBlockItemIds.PEATLAND,
             Block::new,
-            BlockBehaviour.Properties.of().sound(SoundType.MUD)
+            BlockBehaviour.Properties.of().sound(SoundType.MUD).mapColor(MapColor.CLAY).strength((0.6F))
     );
 
     // Blocks are statically initialised (?)

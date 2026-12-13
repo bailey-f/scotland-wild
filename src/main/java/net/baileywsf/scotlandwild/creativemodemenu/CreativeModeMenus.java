@@ -16,7 +16,7 @@ public class CreativeModeMenus {
         });
     }
     public static void addBlock(Block block, ResourceKey<CreativeModeTab> category) {
-        ScotlandWild.LOGGER.info("Registering mod item " + block.toString() + " to CreativeModeTab " + ScotlandWild.MOD_ID);
+        ScotlandWild.LOGGER.info("Registering mod block " + block.toString() + " to CreativeModeTab " + ScotlandWild.MOD_ID);
 
         CreativeModeTabEvents.modifyOutputEvent(category).register(output -> {
             output.accept(block.asItem());
